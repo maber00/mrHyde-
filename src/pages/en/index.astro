@@ -1,14 +1,8 @@
 ---
-import Hero from "../../components/hero.astro";
-import Services from "../../components/Services.astro";
+// Portada: sólo el reel en bucle. El resto del contenido vive en sus páginas.
 import Layout from "../../layouts/Layout.astro";
+import ReelHome from "../../components/ReelHome.astro";
 import Portafolio from "../../components/portafolio.astro";
-import ProfilesBlock from "../../components/ProfilesBlock.astro";
-import PorQueElegirnos from "../../components/porQueElegirnos.astro";
-import Contact from "../../components/Contact.astro";
-import Proceso from "../../components/Proceso.astro";
-import Faq from "../../components/Faq.astro";
-import Footer from "../../components/footer.astro";
 ---
 
 <Layout
@@ -17,14 +11,7 @@ import Footer from "../../components/footer.astro";
   pageDescription="Creative direction and hybrid audiovisual production studio in Bogotá. We combine art direction, cinematic language and artificial intelligence to turn brand ideas into memorable pieces."
 >
   <main id="main">
-    <Hero lang="en" />
-    <Portafolio lang="en" />
-    <PorQueElegirnos lang="en" />
-    <Proceso lang="en" />
-    <Services lang="en" />
-    <Faq lang="en" />
-    <ProfilesBlock lang="en" />
-    <Contact lang="en" />
+    <ReelHome lang="en" />
+    <Portafolio lang="en" modalOnly />
   </main>
-  <Footer lang="en" />
 </Layout>

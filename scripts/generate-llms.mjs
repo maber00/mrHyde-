@@ -14,15 +14,25 @@ const SITE = 'https://srhide.com';
 // sitio), después inglés. Dentro de cada idioma, home y luego servicios.
 const ORDER = [
   '/',
+  '/portafolio/',
+  '/servicios/',
+  '/enfoque/',
+  '/equipo/',
+  '/contacto/',
   '/comerciales-con-ia-colombia/',
   '/contenido-redes-sociales-ia-bogota/',
   '/postproduccion-con-ia/',
-  '/zero-data-retention-produccion-audiovisual/',
+  '/seguridad-y-derechos-produccion-ia/',
   '/en/',
+  '/en/portfolio/',
+  '/en/services/',
+  '/en/approach/',
+  '/en/team/',
+  '/en/contact/',
   '/en/ai-commercials-colombia/',
   '/en/social-media-content-bogota/',
   '/en/ai-post-production-colombia/',
-  '/en/zero-data-retention-video-production/',
+  '/en/ai-production-security-and-rights/',
 ];
 
 const ENTITIES = {
@@ -41,7 +51,7 @@ function clean(html) {
 }
 
 // Quita todo lo que no es contenido: scripts, estilos, navegación y pie.
-// El pie y el menú se repiten en las diez páginas y sólo añaden ruido.
+// El pie y el menú se repiten en todas las páginas y sólo añaden ruido.
 function contentOf(html) {
   return html
     .replace(/<script[\s\S]*?<\/script>/gi, '')
@@ -120,8 +130,8 @@ const parts = [
   `> Última generación: ${new Date().toISOString().slice(0, 10)}`,
   '',
   'Estudio de producción audiovisual con IA en Bogotá, Colombia. Opera en toda',
-  'América Latina. Único estudio en LATAM con Zero Data Retention sobre Google',
-  'Vertex AI. Contacto: hola@srhide.com · WhatsApp +57 301 787 2595.',
+  'América Latina. NDA si el cliente lo pide y cesión de derechos por escrito.',
+  'Contacto: hola@srhide.com · WhatsApp +57 301 787 2595.',
   '',
   '## Índice',
   '',

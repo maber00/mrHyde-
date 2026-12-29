@@ -2,6 +2,7 @@
 import { SEO } from 'astro-seo';
 import Navbar from '@components/navbar/navbar.astro';
 import Analytics from '@components/Analytics.astro';
+import { routes } from '../data/routes';
 
 // estilos globales
 import '../styles/global.css';
@@ -87,10 +88,10 @@ const orgNode = {
   },
   "image": { "@id": `${siteURL}/#logo` },
   "description": lang === 'es'
-    ? "Estudio de dirección creativa y producción audiovisual híbrida en Bogotá. Comerciales, contenido para redes sociales y postproducción que combinan rodaje, lenguaje cinematográfico e inteligencia artificial. Zero Data Retention sobre Google Vertex AI disponible para proyectos confidenciales."
-    : "Creative direction and hybrid audiovisual production studio in Bogotá. Commercials, social media content and post-production combining live action, cinematic language and artificial intelligence. Zero Data Retention on Google Vertex AI available for confidential projects.",
+    ? "Estudio de dirección creativa y producción audiovisual híbrida en Bogotá. Comerciales, contenido para redes sociales y postproducción que combinan rodaje, lenguaje cinematográfico e inteligencia artificial. NDA disponible para proyectos confidenciales y cesión de derechos por escrito."
+    : "Creative direction and hybrid audiovisual production studio in Bogotá. Commercials, social media content and post-production combining live action, cinematic language and artificial intelligence. NDA available for confidential projects and rights assigned in writing.",
   "foundingDate": "2023",
-  "numberOfEmployees": { "@type": "QuantitativeValue", "value": 2 },
+  "numberOfEmployees": { "@type": "QuantitativeValue", "value": 3 },
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Calle 105 #21-65, Chicó Navarra",
@@ -168,8 +169,6 @@ const orgNode = {
   ],
   "knowsAbout": [
     "Producción audiovisual con inteligencia artificial",
-    "Zero Data Retention",
-    "Google Vertex AI",
     "Comerciales con IA",
     "Filmmaking con IA",
     "Post-producción con inteligencia artificial",
@@ -185,16 +184,16 @@ const personNodes = [
     "@id": manuelId,
     "name": "Manuel Bedoya",
     "jobTitle": lang === 'es' ? "Dirección Creativa · CTO" : "Creative Direction · CTO",
-    "url": `${siteURL}/#perfiles`,
+    "url": `${siteURL}${routes[lang].team}`,
     "worksFor": { "@id": orgId },
-    "knowsAbout": ["Producción audiovisual", "Inteligencia Artificial", "Filmmaking", "Post-producción", "Google Vertex AI"]
+    "knowsAbout": ["Producción audiovisual", "Inteligencia Artificial", "Filmmaking", "Post-producción"]
   },
   {
     "@type": "Person",
     "@id": anaId,
     "name": "Ana Prieto",
     "jobTitle": lang === 'es' ? "Estrategia · Negocio · Crecimiento" : "Strategy · Business · Growth",
-    "url": `${siteURL}/#perfiles`,
+    "url": `${siteURL}${routes[lang].team}`,
     "worksFor": { "@id": orgId },
     "knowsAbout": ["Estrategia de negocio", "Growth", "Posicionamiento de marca", "Métricas de contenido", "LATAM"]
   },
@@ -203,7 +202,7 @@ const personNodes = [
     "@id": davidId,
     "name": "David Rodríguez",
     "jobTitle": lang === 'es' ? "Dirección de Arte · Publicidad · Postproducción" : "Art Direction · Advertising · Post-production",
-    "url": `${siteURL}/#perfiles`,
+    "url": `${siteURL}${routes[lang].team}`,
     "worksFor": { "@id": orgId },
     "knowsAbout": ["Dirección de arte", "Publicidad", "Post-producción", "Inteligencia Artificial", "Branding"]
   }
@@ -246,10 +245,8 @@ const schemaGraph = {
     <link rel="preload" href={bebasNeueFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href={dmMonoFont} as="font" type="font/woff2" crossorigin="anonymous" />
 
-    <!-- Preconnect para recursos de terceros -->
-    <link rel="preconnect" href="https://player.vimeo.com" />
-    <link rel="preconnect" href="https://vimeo.com" />
-    <link rel="dns-prefetch" href="https://f.vimeocdn.com" />
+    <!-- Sin preconnect a Vimeo: el reproductor espera a la primera interacción. -->
+    <link rel="dns-prefetch" href="https://player.vimeo.com" />
 
     <link rel="icon" type="image/svg+xml" href="/logoMrHyde2.svg" />
     <meta name="generator" content={Astro.generator} />
@@ -321,7 +318,7 @@ const schemaGraph = {
     <a class="skip-link" href="#main">
       {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
     </a>
-    <Navbar lang={lang} />
+    <Navbar lang={lang} switchHref={lang === 'es' ? altEnPath : altEsPath} />
     <slot />
 
     <script>

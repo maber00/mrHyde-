@@ -1,0 +1,24 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Services from "../../components/Services.astro";
+import Faq from "../../components/Faq.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/footer.astro";
+import { routes } from "../../data/routes";
+---
+
+<Layout
+  title="Audiovisual Production Services in Bogotá | Sr. Hide"
+  lang="en"
+  pageDescription="Commercials, social media content and post-production with human creative direction and artificial intelligence. Bogotá and all of LATAM."
+  altEsPath={routes.es.services}
+  altEnPath={routes.en.services}
+>
+  <main id="main">
+    <h1 class="sr-only">Audiovisual production services in Bogotá and LATAM</h1>
+    <Services lang="en" />
+    <Faq lang="en" />
+    <Contact lang="en" />
+  </main>
+  <Footer lang="en" />
+</Layout>

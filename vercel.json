@@ -1,5 +1,27 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/zero-data-retention-produccion-audiovisual",
+      "destination": "/seguridad-y-derechos-produccion-ia/",
+      "permanent": true
+    },
+    {
+      "source": "/zero-data-retention-produccion-audiovisual/",
+      "destination": "/seguridad-y-derechos-produccion-ia/",
+      "permanent": true
+    },
+    {
+      "source": "/en/zero-data-retention-video-production",
+      "destination": "/en/ai-production-security-and-rights/",
+      "permanent": true
+    },
+    {
+      "source": "/en/zero-data-retention-video-production/",
+      "destination": "/en/ai-production-security-and-rights/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -27,6 +49,15 @@
         {
           "key": "Content-Security-Policy",
           "value": "object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/video/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
         }
       ]
     }

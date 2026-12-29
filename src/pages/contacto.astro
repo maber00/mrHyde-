@@ -1,0 +1,20 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/footer.astro";
+import { routes } from "../data/routes";
+---
+
+<Layout
+  title="Contacto | Sr. Hide, Producción Audiovisual en Bogotá"
+  lang="es"
+  pageDescription="Cuéntanos tu proyecto audiovisual. Escríbenos por formulario, correo o WhatsApp. Estudio en Bogotá, trabajamos en toda LATAM."
+  altEsPath={routes.es.contact}
+  altEnPath={routes.en.contact}
+>
+  <main id="main">
+    <h1 class="sr-only">Contacta a Sr. Hide</h1>
+    <Contact lang="es" />
+  </main>
+  <Footer lang="es" />
+</Layout>

@@ -1,0 +1,24 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PorQueElegirnos from "../../components/porQueElegirnos.astro";
+import Proceso from "../../components/Proceso.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/footer.astro";
+import { routes } from "../../data/routes";
+---
+
+<Layout
+  title="How We Work: Creative Direction and AI | Sr. Hide"
+  lang="en"
+  pageDescription="First the idea, then the technique. Our process: brief, idea exploration and production with live action, animation, AI or a mix."
+  altEsPath={routes.es.approach}
+  altEnPath={routes.en.approach}
+>
+  <main id="main">
+    <h1 class="sr-only">How we work: creative direction and hybrid production</h1>
+    <PorQueElegirnos lang="en" />
+    <Proceso lang="en" />
+    <Contact lang="en" />
+  </main>
+  <Footer lang="en" />
+</Layout>

@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Services from "../components/Services.astro";
+import Faq from "../components/Faq.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/footer.astro";
+import { routes } from "../data/routes";
+---
+
+<Layout
+  title="Servicios de Producción Audiovisual en Bogotá | Sr. Hide"
+  lang="es"
+  pageDescription="Comerciales, contenido para redes sociales y postproducción con dirección creativa humana e inteligencia artificial. Bogotá y toda LATAM."
+  altEsPath={routes.es.services}
+  altEnPath={routes.en.services}
+>
+  <main id="main">
+    <h1 class="sr-only">Servicios de producción audiovisual en Bogotá y LATAM</h1>
+    <Services lang="es" />
+    <Faq lang="es" />
+    <Contact lang="es" />
+  </main>
+  <Footer lang="es" />
+</Layout>

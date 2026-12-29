@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProfilesBlock from "../components/ProfilesBlock.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/footer.astro";
+import { routes } from "../data/routes";
+---
+
+<Layout
+  title="Equipo de Dirección Creativa y Producción | Sr. Hide"
+  lang="es"
+  pageDescription="Conoce al equipo de Sr. Hide, estudio de dirección creativa y producción audiovisual con IA en Bogotá."
+  altEsPath={routes.es.team}
+  altEnPath={routes.en.team}
+>
+  <main id="main">
+    <h1 class="sr-only">Equipo de Sr. Hide</h1>
+    <ProfilesBlock lang="es" />
+    <Contact lang="es" />
+  </main>
+  <Footer lang="es" />
+</Layout>

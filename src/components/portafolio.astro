@@ -1,5 +1,6 @@
 ---
-const { id, lang = 'en' } = Astro.props;
+// modalOnly: deja sólo el visor (para la portada reel), sin rejilla visible.
+const { id, lang = 'en', modalOnly = false } = Astro.props;
 
 import { Image } from 'astro:assets';
 
@@ -267,7 +268,7 @@ const portfolioSchema = {
           : `https://www.instagram.com/p/${igId}/embed/`,
         // Página donde el visitante puede ver la pieza, que es lo que
         // Google enlaza desde el resultado enriquecido.
-        "url": `${siteBase}${lang === 'es' ? '' : '/en'}/#portafolio`,
+        "url": `${siteBase}${lang === 'es' ? '/portafolio/' : '/en/portfolio/'}`,
         "creator": { "@id": `${siteBase}/#organization` },
         "publisher": { "@id": `${siteBase}/#organization` },
         "isFamilyFriendly": true,
@@ -278,10 +279,10 @@ const portfolioSchema = {
 };
 ---
 
-<section id={id ?? "portafolio"} class="bg-black text-white py-24">
-  <div class="px-6 md:px-10 lg:px-20">
+<section id={id ?? "portafolio"} class:list={["bg-black text-white", !modalOnly && "py-24"]}>
+  <div class:list={["px-6 md:px-10 lg:px-20", modalOnly && "hidden"]}>
 
-    <!-- Header -->
+    {!modalOnly && <>
     <div class="mb-12">
       <p class="sec-label">{copy.sectionLabel}</p>
       <h2 class="sec-title">
@@ -303,6 +304,7 @@ const portfolioSchema = {
         </button>
       ))}
     </div>
+    </>}
 
     <!-- Grid -->
     <div class="project-grid">
@@ -382,7 +384,7 @@ const portfolioSchema = {
 </section>
 
 <!-- Schema.org: ItemList del portafolio -->
-<script type="application/ld+json" set:html={JSON.stringify(portfolioSchema)} />
+{!modalOnly && <script type="application/ld+json" set:html={JSON.stringify(portfolioSchema)} />}
 
 <style>
   /* ── Modal: formato vertical (Shorts / Reels) ──
@@ -720,7 +722,9 @@ if (youtubeId) {
           if (modalDescription) modalDescription.textContent = description;
 
           // Mueve el foco al diálogo y recuerda quién lo abrió.
-          lastFocused = item as HTMLElement;
+          // Si lo abrió la portada reel, el foco vuelve a su botón y no a la rejilla.
+          const opener = document.activeElement as HTMLElement | null;
+          lastFocused = opener?.matches('[data-open-project]') ? opener : item as HTMLElement;
           (closeBtn as HTMLElement).focus();
         });
 

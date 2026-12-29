@@ -1,0 +1,304 @@
+---
+// Portada tipo "reel": una pieza por pantalla, con tira de miniaturas.
+// Se repite en bucle: el script clona la última pieza arriba y la primera
+// abajo, y al llegar a un clon salta a la original sin que se note.
+// "Ver proyecto" abre el modal de portafolio.astro (usar <Portafolio modalOnly />).
+import { Image } from 'astro:assets';
+import heroPoster from '../assets/hero-poster.jpg';
+import reina from '../assets/reel/lareina.jpg';
+import justicia from '../assets/reel/justicia.jpg';
+import dinero from '../assets/reel/eldinero.jpg';
+import modi from '../assets/reel/modi.jpg';
+
+import { routes } from '../data/routes';
+
+interface Props { lang?: 'es' | 'en' }
+const { lang = 'es' } = Astro.props;
+const es = lang === 'es';
+const r = routes[lang];
+
+const serie = es ? 'Serie de microdrama animado' : 'Animated microdrama series';
+const servicios = es
+  ? [['Comerciales', '/comerciales-con-ia-colombia/'], ['Contenido para redes', '/contenido-redes-sociales-ia-bogota/'], ['Postproducción', '/postproduccion-con-ia/']]
+  : [['Commercials', '/en/ai-commercials-colombia/'], ['Social media content', '/en/social-media-content-bogota/'], ['Post-production', '/en/ai-post-production-colombia/']];
+
+const SHOWREEL = 'https://www.youtube.com/watch?v=YXQRJrOE-sU';
+
+const panels = [
+  {
+    name: es ? 'Inicio' : 'Home', image: heroPoster, intro: true, project: SHOWREEL,
+    video: 'https://player.vimeo.com/video/1163773815?background=1&autoplay=1&loop=1&muted=1&dnt=1',
+  },
+  { name: 'La Reina del Norte', eyebrow: serie, image: reina, centered: true, clip: '/video/lareina.mp4', low: true, project: 'https://www.youtube.com/shorts/lbtGsMPYxzk' },
+  { name: 'Justicia en el Reino', eyebrow: serie, image: justicia, centered: true, clip: '/video/justicia.mp4', low: true, project: 'https://www.youtube.com/shorts/tzYv18wQVO0' },
+  { name: 'Modi', eyebrow: es ? 'Miniserie animada' : 'Animated miniseries', image: modi, clip: '/video/modi.mp4', low: true, project: 'https://youtu.be/c_lgP7DQoT4' },
+  { name: 'El dinero no huele', eyebrow: serie, image: dinero, clip: '/video/eldinero.mp4', low: true, project: 'https://www.instagram.com/p/Dfsyd8aAjwT/' },
+];
+---
+
+<section id="inicio" class="reel" aria-label={es ? 'Trabajo destacado' : 'Featured work'}>
+  <div class="rail-track">
+    <nav class="rail" aria-label={es ? 'Piezas destacadas' : 'Featured pieces'}>
+      {panels.map((p, i) => (
+        <a href={`#pieza-${i}`} class:list={['rail-item', i === 0 && 'is-active']} aria-label={p.name} aria-current={i === 0 ? 'true' : undefined}>
+          <Image src={p.image} alt="" width={176} height={104} fit="cover" loading="eager" />
+        </a>
+      ))}
+    </nav>
+  </div>
+
+  {panels.map((p, i) => (
+    <article id={`pieza-${i}`} class:list={['panel', p.low && 'is-low', p.centered && 'is-centered', p.intro && 'is-intro', p.clip && 'has-clip', i === 0 && 'is-active']}>
+      <div class="panel-media" aria-hidden="true">
+        <Image
+          src={p.image} alt="" widths={[640, 1024, p.image.width]} sizes="100vw"
+          class="panel-img" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'}
+        />
+        {p.clip && <video class="panel-clip" src={p.clip} muted loop playsinline preload="none" tabindex="-1"></video>}
+        {p.video && <iframe class="panel-video" data-bg-src={p.video} src="about:blank" title="" tabindex="-1" allow="autoplay" frameborder="0"></iframe>}
+      </div>
+      <div class="panel-shade"></div>
+      <div class="panel-copy">
+        {p.intro ? (
+          <>
+            <h1 class="panel-title">{es ? <>Primero la idea.<br />Después todo<br class="only-mobile" /> es posible.</> : <>First the idea.<br />Then anything<br class="only-mobile" /> is possible.</>}</h1>
+            <p class="panel-lead">{es ? 'Estudio de dirección creativa y producción audiovisual híbrida en Bogotá. Trabajamos con los últimos modelos de IA.' : 'Creative direction and hybrid audiovisual production studio in Bogotá. We work with the latest AI models.'}</p>
+            <div class="panel-actions">
+              <button type="button" class="glass" data-open-project={p.project}>{es ? "Ver reel" : "Watch reel"} <span class="play" aria-hidden="true"></span></button>
+              <a href={r.contact} class="plain">{es ? "Hablemos" : "Let's talk"} <span class="play" aria-hidden="true"></span></a>
+            </div>
+            <ul class="panel-services">{servicios.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+          </>
+        ) : (
+          <>
+            <p class="panel-eyebrow">{p.eyebrow}</p>
+            <h2 class="panel-title">{p.name}</h2>
+            <div class="panel-actions">
+              <button type="button" class="glass" data-open-project={p.project}>{es ? "Ver proyecto" : "View project"} <span class="play" aria-hidden="true"></span></button>
+              <a href={r.work} class="plain">{es ? "Ver todo el trabajo" : "See all work"} <span class="play" aria-hidden="true"></span></a>
+            </div>
+          </>
+        )}
+      </div>
+    </article>
+  ))}
+</section>
+
+<style is:global>
+  html:has(.reel) { scroll-snap-type: y mandatory; scrollbar-width: none; }
+</style>
+
+<style>
+  .reel { position: relative; background: #000; color: #fff; }
+
+  .panel {
+    position: relative; height: 100vh; height: 100svh; min-height: 520px;
+    overflow: hidden; display: flex; align-items: center; scroll-snap-align: start; scroll-snap-stop: always;
+  }
+  .panel-media { position: absolute; inset: 0; }
+  .panel-img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); }
+  .panel.is-active:not(.has-clip) .panel-img { animation: drift 16s ease-out forwards; }
+  /* Clip propio: su primer fotograma es la imagen de debajo, sin salto. */
+  .panel-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .panel-clip.is-playing { opacity: 1; }
+  .has-clip .panel-img { transform: none; }
+  /* 16:9 que siempre cubre la pantalla; el 130% deja fuera los rótulos de YouTube. */
+  .panel-video {
+    position: absolute; top: 50%; left: 50%; border: 0; pointer-events: none;
+    width: max(130vw, 231.2vh); height: max(73.2vw, 130vh);
+    transform: translate(-50%, -50%); opacity: 0; transition: opacity 1s ease;
+  }
+  .panel-video.is-playing { opacity: 1; }
+  .panel-shade {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.42) 48%, rgba(0,0,0,.12) 100%),
+      linear-gradient(0deg, rgba(0,0,0,.55) 0%, transparent 35%, transparent 75%, rgba(0,0,0,.5) 100%);
+  }
+
+  .panel-copy { position: relative; z-index: 2; padding: 0 6vw 0 19.5vw; }
+  .panel-title {
+    font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; text-transform: uppercase;
+    font-size: clamp(60px, 10.4vw, 190px); line-height: .9; letter-spacing: -.01em; text-wrap: balance;
+  }
+  /* El texto baja cuando las caras están al centro de la imagen. */
+  .panel.is-low { align-items: flex-end; }
+  .is-low .panel-copy { padding-bottom: 9vh; }
+  .is-intro .panel-shade { background-color: rgba(0,0,0,.28); }
+  @media (min-width: 768px) { .is-intro .panel-title { font-size: clamp(56px, 8.6vw, 160px); white-space: nowrap; } }
+  .panel-eyebrow { font-family: 'DM Mono', monospace; font-size: clamp(14px, 1.3vw, 20px); margin-bottom: 14px; }
+  .panel-lead { font-family: 'DM Mono', monospace; font-size: clamp(15px, 1.25vw, 20px); line-height: 1.6; max-width: 46ch; margin-top: 22px; }
+  .panel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-top: 34px; }
+  .panel-services { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 26px; list-style: none; font-family: 'DM Mono', monospace; font-size: 13px; }
+  .panel-services a { display: inline-block; padding: 8px 0; color: rgba(255,255,255,.8); border-bottom: 1px solid rgba(255,255,255,.3); transition: color .25s, border-color .25s; }
+  .panel-services a:hover { color: #f6ad1e; border-color: #f6ad1e; }
+  .only-mobile { display: none; }
+
+  .glass, .plain {
+    font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 16px; color: #fff; min-height: 44px; transition: color .25s, border-color .25s, background .25s;
+  }
+  .glass {
+    padding: 18px 24px 18px 30px; border-radius: 999px; cursor: pointer;
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.3);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  .glass:hover { background: #f6ad1e; border-color: #f6ad1e; color: #000; }
+  .plain:hover { color: #f6ad1e; }
+  .play { width: 0; height: 0; border-left: 7px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+  .glass:focus-visible, .plain:focus-visible, .rail-item:focus-visible { outline: 2px solid #f6ad1e; outline-offset: 4px; }
+
+  /* La pista mide lo mismo que el reel: la tira se queda fija sólo ahí. */
+  .rail-track { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+  .rail {
+    position: sticky; top: 0; height: 100vh; height: 100svh; width: max-content; margin-left: 3.3vw;
+    display: flex; flex-direction: column; justify-content: center; gap: 12px;
+  }
+  .rail-item { pointer-events: auto; display: block; width: 84px; height: 50px; border-radius: 5px; border: 2px solid transparent; padding: 2px; opacity: .55; transition: opacity .3s, border-color .3s; }
+  .rail-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+  .rail-item:hover { opacity: 1; }
+  .rail-item.is-active { opacity: 1; border-color: #f6ad1e; }
+
+  @media (max-width: 767px) {
+    .panel { align-items: flex-end; }
+    /* En vertical, el encuadre sigue al personaje, que está a la derecha. */
+    .has-clip .panel-img, .panel-clip { object-position: 74% center; }
+    .is-centered .panel-img, .is-centered .panel-clip { object-position: 58% center; }
+    .panel-copy, .is-low .panel-copy { padding: 0 24px 124px; }
+    .panel-title { font-size: clamp(52px, 17vw, 88px); }
+    .panel-shade { background: linear-gradient(0deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.55) 45%, rgba(0,0,0,.1) 75%, rgba(0,0,0,.45) 100%); }
+    .only-mobile { display: inline; }
+    .rail { width: 100%; margin: 0; padding: 0 24px 34px; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 4px; }
+    .rail-item { width: 44px; height: 44px; }
+  }
+  @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .panel.is-active:not(.has-clip) .panel-img { animation: none; }
+  }
+</style>
+
+<script>
+  // Las secciones vivían en la portada: los enlaces antiguos (/#portafolio…)
+  // siguen llegando a su sitio.
+  const isEn = document.documentElement.lang === 'en';
+  const old: Record<string, string> = isEn
+    ? { portafolio: '/en/portfolio/', servicios: '/en/services/', faq: '/en/services/#faq', 'por-que': '/en/approach/', proceso: '/en/approach/#proceso', perfiles: '/en/team/', contacto: '/en/contact/' }
+    : { portafolio: '/portafolio/', servicios: '/servicios/', faq: '/servicios/#faq', 'por-que': '/enfoque/', proceso: '/enfoque/#proceso', perfiles: '/equipo/', contacto: '/contacto/' };
+  const moved = old[location.hash.slice(1)];
+  if (moved) location.replace(moved);
+
+  const panels = [...document.querySelectorAll<HTMLElement>('.panel')];
+  const links = [...document.querySelectorAll<HTMLElement>('.rail-item')];
+
+  const conn = (navigator as any).connection;
+  const canPlay =
+    !conn?.saveData && !/(^|-)2g$/.test(conn?.effectiveType ?? '') &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── Bucle ──
+  const reel = document.querySelector<HTMLElement>('.reel');
+  const makeClone = (panel: HTMLElement) => {
+    const clone = panel.cloneNode(true) as HTMLElement;
+    clone.removeAttribute('id');
+    clone.classList.remove('is-active');
+    clone.inert = true;
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('.panel-video, .panel-clip').forEach((el) => el.remove());
+    return clone;
+  };
+  const firstPanel = panels[0];
+  const lastPanel = panels[panels.length - 1];
+  const jump = (to: HTMLElement) => window.scrollTo({ top: to.offsetTop, behavior: 'instant' });
+
+  if (reel) {
+    const before = makeClone(lastPanel);
+    const after = makeClone(firstPanel);
+    firstPanel.before(before);
+    lastPanel.after(after);
+
+    history.scrollRestoration = 'manual';
+    const start = () => jump(panels.find((p) => `#${p.id}` === location.hash) ?? firstPanel);
+    start();
+    window.addEventListener('load', start, { once: true });
+
+    const settle = () => {
+      if (Math.abs(scrollY - before.offsetTop) < 3) jump(lastPanel);
+      else if (Math.abs(scrollY - after.offsetTop) < 3) jump(firstPanel);
+    };
+    let timer = 0;
+    window.addEventListener('scroll', () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(settle, 90);
+    }, { passive: true });
+  }
+
+  // Los reproductores de terceros esperan a la primera interacción real
+  // (misma regla que hero.astro) y sólo vive el de la pantalla visible.
+  let interacted = false;
+  let current = 0;
+
+  // Los clips propios no dependen de terceros: arrancan sin esperar.
+  function syncClips() {
+    if (!canPlay) return;
+    panels.forEach((panel, i) => {
+      const clip = panel.querySelector<HTMLVideoElement>('.panel-clip');
+      if (!clip) return;
+      if (i === current) {
+        clip.muted = true;
+        clip.play().then(() => clip.classList.add('is-playing')).catch(() => {});
+      } else {
+        clip.pause();
+        // Deja lista la pieza siguiente (y la última, por si se sube).
+        if (interacted && current >= 0 && (i === (current + 1) % panels.length || i === (current - 1 + panels.length) % panels.length)) clip.preload = 'auto';
+      }
+    });
+  }
+
+  function syncVideo() {
+    panels.forEach((panel, i) => {
+      const frame = panel.querySelector<HTMLIFrameElement>('.panel-video');
+      const src = frame?.dataset.bgSrc;
+      if (!frame || !src) return;
+      const on = canPlay && interacted && i === current;
+      if (on && !frame.dataset.on) {
+        frame.dataset.on = '1';
+        // La espera deja pasar el rótulo inicial del reproductor.
+        frame.addEventListener('load', () => setTimeout(() => {
+          if (frame.dataset.on) frame.classList.add('is-playing');
+        }, 1800), { once: true });
+        frame.src = src;
+      } else if (!on && frame.dataset.on) {
+        delete frame.dataset.on;
+        frame.classList.remove('is-playing');
+        frame.src = 'about:blank';
+      }
+    });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const i = panels.indexOf(entry.target as HTMLElement);
+      if (entry.isIntersecting) current = i;
+      else if (current === i) current = -1;
+    }
+    panels.forEach((p, i) => p.classList.toggle('is-active', i === current));
+    if (current >= 0) links.forEach((l, i) => {
+      l.classList.toggle('is-active', i === current);
+      if (i === current) l.setAttribute('aria-current', 'true');
+      else l.removeAttribute('aria-current');
+    });
+    syncClips();
+    syncVideo();
+  }, { threshold: 0.55 });
+  panels.forEach((p) => observer.observe(p));
+
+  const wake = () => { if (!interacted) { interacted = true; syncClips(); syncVideo(); } };
+  ['pointerdown', 'touchstart', 'keydown', 'wheel'].forEach((e) =>
+    window.addEventListener(e, wake, { once: true, passive: true }));
+
+  document.querySelectorAll<HTMLElement>('[data-open-project]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      btn.focus({ preventScroll: true });
+      document.querySelector<HTMLElement>(`.project-item[data-video-url="${btn.dataset.openProject}"]`)?.click();
+    }));
+</script>

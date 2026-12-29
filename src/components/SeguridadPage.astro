@@ -1,0 +1,116 @@
+---
+// Página de Seguridad: formas de trabajo, esquema del proceso y buenas
+// prácticas, montadas sobre ServicePage. El texto vive en data/seguridad.ts.
+import { Image } from "astro:assets";
+import ServicePage from "../layouts/ServicePage.astro";
+import referencia from "../assets/laReinaDelNorte.jpg";
+import resultado from "../assets/reel/lareina-final.jpg";
+import type { seguridadEs } from "../data/seguridad";
+
+interface Props {
+  content: Omit<typeof seguridadEs, "lang"> & { lang: "es" | "en" };
+}
+const { content: c } = Astro.props;
+const {
+  modesTitle, modes, visualTitle, visualBody, visualNote, nodes, nodeNotes,
+  practicesTitle, practicesBody, practices, ...service
+} = c;
+---
+
+<ServicePage {...service}>
+  <Fragment slot="after-lead">
+    <section class="block">
+      <h2 class="block-title">{modesTitle}</h2>
+      <div class="modes">
+        {modes.map((m) => (
+          <article class="mode">
+            <h3>{m.name}</h3>
+            <ol class="path">{m.path.map((step) => <li>{step}</li>)}</ol>
+            <p>{m.body}</p>
+            <p class="fit">{m.fit}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="block-title">{visualTitle}</h2>
+      <p class="block-body">{visualBody}</p>
+      <figure>
+        <div class="canvas">
+          <svg class="wires" viewBox="0 0 1000 440" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M250 125 C 300 125, 300 110, 340 110" />
+            <path d="M250 340 C 305 340, 305 135, 340 135" />
+            <path d="M450 235 L 450 165" />
+            <path d="M560 122 C 595 122, 595 215, 630 215" />
+          </svg>
+          <div class="node n-ref"><b>{nodes[0]}</b><Image src={referencia} alt="" widths={[320, 640]} sizes="(min-width: 768px) 280px, 90vw" /></div>
+          <div class="node n-dir"><b>{nodes[1]}</b><ul>{nodeNotes.direction.map((n) => <li>{n}</li>)}</ul></div>
+          <div class="node n-mod"><b>{nodes[2]}</b><p>{nodeNotes.model}</p></div>
+          <div class="node n-set"><b>{nodes[3]}</b><ul class="sliders">{nodeNotes.settings.map((n) => <li>{n}<i></i></li>)}</ul></div>
+          <div class="node n-res"><b>{nodes[4]}</b><Image src={resultado} alt="" widths={[320, 640]} sizes="(min-width: 768px) 320px, 90vw" /></div>
+        </div>
+        <figcaption>{visualNote}</figcaption>
+      </figure>
+    </section>
+  </Fragment>
+
+  <section class="block" slot="after-features">
+    <h2 class="block-title">{practicesTitle}</h2>
+    <p class="block-body">{practicesBody}</p>
+    <ul class="practices">
+      {practices.map(([title, text]) => <li><strong>{title}</strong><span>{text}</span></li>)}
+    </ul>
+  </section>
+</ServicePage>
+
+<style>
+  .block { margin-bottom: 72px; font-family: 'DM Mono', monospace; }
+  .block-title { font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 1; letter-spacing: 0.02em; margin-bottom: 20px; }
+  .block-body { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.65); max-width: 62ch; margin-bottom: 28px; }
+
+  .modes { display: grid; gap: 16px; }
+  .mode { border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 28px 24px; display: flex; flex-direction: column; }
+  .mode h3 { font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; letter-spacing: 0.02em; margin-bottom: 20px; }
+  .mode p { font-size: 14px; line-height: 1.75; color: rgba(255,255,255,0.65); }
+  .mode .fit { margin-top: auto; padding-top: 18px; color: #f6ad1e; }
+  .path { list-style: none; margin-bottom: 22px; font-size: 13px; }
+  .path li { border: 1px solid rgba(255,255,255,0.18); border-radius: 8px; padding: 9px 12px; background: rgba(255,255,255,0.04); }
+  .path li + li { margin-top: 18px; position: relative; }
+  .path li + li::before { content: ''; position: absolute; left: 20px; top: -19px; height: 18px; border-left: 1px solid #f6ad1e; }
+  .path li:last-child { border-color: #f6ad1e; }
+
+  .canvas {
+    position: relative; display: grid; gap: 14px; padding: 16px; border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.12); background: #0b0b0b radial-gradient(rgba(255,255,255,0.13) 1px, transparent 1px) 0 0 / 22px 22px;
+  }
+  .wires { display: none; }
+  .node { background: #181818; border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; overflow: hidden; font-size: 13px; color: rgba(255,255,255,0.7); }
+  .node b { display: block; font-weight: 500; color: #fff; padding: 9px 14px; background: rgba(255,255,255,0.06); }
+  .node p, .node ul { padding: 12px 14px; list-style: none; line-height: 1.8; }
+  .node img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .n-res { border-color: #f6ad1e; }
+  .sliders i { display: block; height: 3px; border-radius: 3px; margin: 2px 0 8px; background: linear-gradient(90deg, #f6ad1e 65%, rgba(255,255,255,0.15) 65%); }
+  .sliders li:nth-child(2) i { background: linear-gradient(90deg, #f6ad1e 40%, rgba(255,255,255,0.15) 40%); }
+  .sliders li:nth-child(3) i { background: linear-gradient(90deg, #f6ad1e 80%, rgba(255,255,255,0.15) 80%); }
+  figcaption { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 10px; }
+
+  .practices { list-style: none; display: grid; }
+  .practices li { border-top: 1px solid rgba(255,255,255,0.12); padding: 18px 0; display: grid; align-content: start; gap: 6px; font-size: 14px; line-height: 1.7; }
+  .practices strong { font-weight: 500; color: #fff; }
+  .practices span { color: rgba(255,255,255,0.65); }
+
+  @media (min-width: 768px) {
+    .modes { grid-template-columns: repeat(3, 1fr); }
+    .practices { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+    .canvas { display: block; height: 440px; padding: 0; }
+    .wires { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+    .wires path { fill: none; stroke: #f6ad1e; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+    .node { position: absolute; }
+    .n-ref { left: 3%; width: 22%; top: 38px; }
+    .n-dir { left: 3%; width: 22%; top: 262px; }
+    .n-mod { left: 34%; width: 22%; top: 76px; }
+    .n-set { left: 34%; width: 22%; top: 235px; }
+    .n-res { left: 63%; width: 34%; top: 92px; }
+  }
+</style>

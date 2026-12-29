@@ -1,6 +1,6 @@
 # Sr. Hide
 
-> Estudio de producción audiovisual con inteligencia artificial en Bogotá, Colombia. Operamos en toda América Latina. Somos el único estudio en LATAM con Zero Data Retention sobre Google Vertex AI: el contenido de nuestros clientes no se almacena, no lo revisa ningún humano y no entrena ningún modelo externo.
+> Estudio de producción audiovisual con inteligencia artificial en Bogotá, Colombia. Operamos en toda América Latina. Trabajamos con los últimos modelos de IA, firmamos un NDA si el cliente lo pide y cedemos por escrito los derechos patrimoniales de la pieza final.
 
 Integramos IA como método de trabajo, no como decoración: dirección creativa humana en cada etapa, combinada con los modelos generativos de video más avanzados del mercado. Mismo estándar creativo que una producción tradicional, en días en vez de semanas y a un costo 60-70% menor.
 
@@ -11,42 +11,42 @@ El sitio se sirve en español en la raíz (`/`) y en inglés bajo `/en/`. No exi
 - [Comerciales con IA](https://srhide.com/comerciales-con-ia-colombia/): Comerciales de 15 a 60 segundos para marcas y agencias. Brief estratégico, concepto, guión y dirección visual humanos; producción con IA. Entrega en 5-7 días hábiles.
 - [Contenido mensual para redes sociales](https://srhide.com/contenido-redes-sociales-ia-bogota/): Paquete mensual de piezas con identidad visual consistente, en formatos para Instagram, TikTok, YouTube y LinkedIn.
 - [Post-producción con IA](https://srhide.com/postproduccion-con-ia/): Elevamos material ya grabado — colorización, relighting, efectos visuales, continuidad y motion graphics.
-- [Zero Data Retention](https://srhide.com/zero-data-retention-produccion-audiovisual/): Producción audiovisual bajo garantía contractual de no retención de datos sobre Google Vertex AI.
+- [Seguridad y derechos](https://srhide.com/seguridad-y-derechos-produccion-ia/): Cómo tratamos el material confidencial y cómo se ceden los derechos de la pieza final.
 
 También producimos video corporativo e institucional, y avatars con IA para portavoces de marca, formación interna y contenido escalable.
 
-## Zero Data Retention — el diferenciador
+## Seguridad y derechos
 
-Sr. Hide es el único estudio de producción audiovisual en América Latina que opera con Zero Data Retention (ZDR) activado sobre Google Vertex AI. En la práctica significa que el contenido del cliente no se almacena en servidores de terceros, ningún humano de Google revisa el material generado, y el material no se usa para entrenar modelos de IA externos. Es una garantía contractual firmada con Google, no una promesa de marketing.
+Trabajamos con los últimos modelos de imagen y video. Según lo confidencial del proyecto, trabajamos en un entorno cerrado que administramos nosotros, en la nube empresarial o con una mezcla. En el entorno cerrado el material no se envía a la empresa que creó el modelo. Firmamos un NDA si el cliente lo pide.
 
-Es especialmente relevante para marcas con contenido sensible, campañas no anunciadas, o que operan en sectores regulados: farmacéutico, financiero, legal y gobierno.
+El contrato cede al cliente, por escrito, los derechos patrimoniales de la pieza final. No prometemos que cada imagen generada con IA sea protegible por separado: eso depende de la participación creativa humana.
 
-- [Cómo funciona el ZDR en producción audiovisual](https://srhide.com/zero-data-retention-produccion-audiovisual/): Explicación completa, alcance de la garantía y preguntas frecuentes.
+- [Seguridad y derechos en producción con IA](https://srhide.com/seguridad-y-derechos-produccion-ia/): Explicación completa, alcance y preguntas frecuentes.
 
 ## Proceso de trabajo
 
 1. Brief estratégico — entendemos el objetivo de negocio detrás del contenido.
 2. Dirección creativa — concepto visual, guión y estilo definidos por humanos.
-3. Producción con IA bajo ZDR — ejecución sobre Google Vertex AI.
+3. Producción: rodaje, animación, IA o un flujo híbrido, según la idea.
 4. Post y entrega — edición, color, audio y acabado con criterio cinematográfico.
 
 Tiempo de entrega promedio: 5-7 días hábiles para un comercial de 30 segundos.
 
-- [Proceso paso a paso](https://srhide.com/#proceso): Detalle de las cuatro etapas.
-- [Por qué trabajamos así](https://srhide.com/#por-que): Nuestro enfoque sobre el filmmaking con IA.
+- [Proceso paso a paso](https://srhide.com/enfoque/#proceso): Detalle de las cuatro etapas.
+- [Por qué trabajamos así](https://srhide.com/enfoque/): Nuestro enfoque sobre el filmmaking con IA.
 
 ## Equipo
 
-- [Manuel Bedoya](https://srhide.com/#perfiles): Co-fundador, Dirección Creativa y CTO. Filmmaker y postproductor con experiencia en canales de TV, productoras y startups. Desde 2018 integra tecnología y sistemas al proceso audiovisual.
-- [Ana Prieto](https://srhide.com/#perfiles): Co-fundadora, Estrategia y Negocio. Investment Manager en B Venture Capital y co-fundadora de Wondertech LATAM, red de más de 350 mujeres en tech.
+- [Manuel Bedoya](https://srhide.com/equipo/): Co-fundador, Dirección Creativa y CTO. Filmmaker y postproductor con experiencia en canales de TV, productoras y startups. Desde 2018 integra tecnología y sistemas al proceso audiovisual.
+- [Ana Prieto](https://srhide.com/equipo/): Co-fundadora, Estrategia y Negocio. Investment Manager en B Venture Capital y co-fundadora de Wondertech LATAM, red de más de 350 mujeres en tech.
 
 ## Trabajo
 
-- [Portafolio](https://srhide.com/#portafolio): Comerciales, reels, motion graphics, series de microdrama animado y exploraciones de dirección con IA. Cada pieza está declarada en JSON-LD como `ItemList`.
+- [Portafolio](https://srhide.com/portafolio/): Comerciales, reels, motion graphics, series de microdrama animado y exploraciones de dirección con IA. Cada pieza está declarada en JSON-LD como `ItemList`.
 
 ## Contacto
 
-- [Formulario de contacto](https://srhide.com/#contacto): Respondemos en menos de 24 horas.
+- [Formulario de contacto](https://srhide.com/contacto/): Respondemos en menos de 24 horas.
 - [Agendar reunión de 30 minutos](https://cal.com/srhide/30min): Sin compromiso.
 - [hola@srhide.com](mailto:hola@srhide.com): Correo directo.
 - [WhatsApp +57 301 787 2595](https://wa.me/573017872595): Mensajería directa.
@@ -62,11 +62,11 @@ Ubicación: Bogotá, Colombia. Cobertura: toda América Latina, operación remot
 - [AI Commercials](https://srhide.com/en/ai-commercials-colombia/): 15 to 60-second commercials under human creative direction, delivered in 5-7 business days.
 - [Social Media Content](https://srhide.com/en/social-media-content-bogota/): Monthly packages with consistent visual identity.
 - [AI Post-Production](https://srhide.com/en/ai-post-production-colombia/): Colorization, relighting, VFX and continuity on existing footage.
-- [Zero Data Retention](https://srhide.com/en/zero-data-retention-video-production/): The only studio in LATAM guaranteeing client content never trains any external model.
+- [Security and rights](https://srhide.com/en/ai-production-security-and-rights/): How we handle confidential material and assign rights in the final piece.
 
 ## Optional
 
 - [llms-full.txt](https://srhide.com/llms-full.txt): Volcado completo del contenido del sitio en texto plano, regenerado en cada build.
-- [Sitemap XML](https://srhide.com/sitemap-index.xml): Índice de las diez páginas publicadas.
+- [Sitemap XML](https://srhide.com/sitemap-index.xml): Índice de las páginas publicadas.
 - [robots.txt](https://srhide.com/robots.txt): Permite explícitamente a GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot, Google-Extended y otros rastreadores de IA.
-- [Homepage (ES)](https://srhide.com/): Portada en español, con anclas estables `#inicio`, `#portafolio`, `#por-que`, `#proceso`, `#servicios`, `#perfiles` y `#contacto`, idénticas en la versión en inglés.
+- [Homepage (ES)](https://srhide.com/): Portada en español con las piezas destacadas. Cada sección tiene su página: `/portafolio/`, `/servicios/`, `/enfoque/`, `/equipo/` y `/contacto/`.

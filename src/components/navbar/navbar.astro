@@ -1,34 +1,28 @@
 ---
+import { routes } from "../../data/routes";
+
 export interface Props {
   lang?: 'en' | 'es';
+  // La misma página en el otro idioma.
+  switchHref?: string;
 }
 
-const { lang = 'en' } = Astro.props;
+const { lang = 'en', switchHref = lang === 'es' ? '/en/' : '/' } = Astro.props;
 
 const isSpanish = lang === 'es';
+const r = routes[lang];
+const home = r.home;
 
-// La página en español se sirve en la raíz "/"; la inglesa en "/en/".
-const base = isSpanish ? "/" : "/en/";
+const menuitems = [
+  { title: isSpanish ? "INICIO" : "HOME",          path: r.home },
+  { title: isSpanish ? "PORTAFOLIO" : "PORTFOLIO", path: r.work },
+  { title: isSpanish ? "SERVICIOS" : "SERVICES",   path: r.services },
+  { title: isSpanish ? "ENFOQUE" : "APPROACH",     path: r.approach },
+  { title: isSpanish ? "SEGURIDAD" : "SECURITY",   path: r.security },
+  { title: isSpanish ? "EQUIPO" : "TEAM",          path: r.team },
+  { title: isSpanish ? "CONTACTO" : "CONTACT",     path: r.contact },
+];
 
-const menuitems = isSpanish
-  ? [
-      { title: "INICIO",     path: `${base}#inicio` },
-      { title: "EQUIPO",     path: `${base}#perfiles` },
-      { title: "ENFOQUE",    path: `${base}#por-que` },
-      { title: "SERVICIOS",  path: `${base}#servicios` },
-      { title: "PORTAFOLIO", path: `${base}#portafolio` },
-      { title: "CONTACTO",   path: `${base}#contacto` },
-    ]
-  : [
-      { title: "HOME",      path: `${base}#inicio` },
-      { title: "TEAM",      path: `${base}#perfiles` },
-      { title: "APPROACH",  path: `${base}#por-que` },
-      { title: "SERVICES",  path: `${base}#servicios` },
-      { title: "PORTFOLIO", path: `${base}#portafolio` },
-      { title: "CONTACT",   path: `${base}#contacto` },
-    ];
-
-const switchHref = isSpanish ? "/en/" : "/";
 const switchLabel = isSpanish ? "Switch to English" : "Cambiar a español";
 const switchText  = isSpanish ? "EN" : "ES";
 const switchFlag  = isSpanish ? "🇬🇧" : "🇪🇸";
@@ -38,9 +32,17 @@ const switchFlag  = isSpanish ? "🇬🇧" : "🇪🇸";
   <div class="flex items-center justify-between py-4 px-6 md:px-10 max-w-7xl mx-auto">
 
     <!-- Logo -->
-    <a href={base} class="nav-logo" aria-label="Sr. Hide">
+    <a href={home} class="nav-logo" aria-label="Sr. Hide">
       <img src="/mrHyde.svg" alt="Sr. Hide" width="143" height="36" class="h-6 sm:h-9 w-auto" />
     </a>
+
+    <nav class="capsule" aria-label={isSpanish ? "Secciones" : "Sections"}>
+      {menuitems.slice(1, -1).map((item) => (
+        <a href={item.path} aria-current={Astro.url.pathname.replace(/\/?$/, "/") === item.path ? "page" : undefined}>{item.title}</a>
+      ))}
+      <a href={switchHref} aria-label={switchLabel} hreflang={isSpanish ? "en" : "es"}>{switchText}</a>
+    </nav>
+    <a href={r.contact} class="capsule capsule-cta">{isSpanish ? "HABLEMOS" : "LET'S TALK"}</a>
 
     <!-- Hamburger button -->
     <button
@@ -67,7 +69,7 @@ const switchFlag  = isSpanish ? "🇬🇧" : "🇪🇸";
 
   <!-- Drawer header -->
   <div class="drawer-header">
-    <a href={base} class="drawer-logo">
+    <a href={home} class="drawer-logo">
       <img src="/mrHyde.svg" alt="Sr. Hide" width="95" height="24" class="h-6 w-auto" />
     </a>
     <button id="menuClose" class="drawer-close" aria-label="Close menu">✕</button>
@@ -105,6 +107,25 @@ const switchFlag  = isSpanish ? "🇬🇧" : "🇪🇸";
   /* ── Logo ── */
   .nav-logo { opacity: 0.85; transition: opacity 0.25s ease; flex-shrink: 0; }
   .nav-logo:hover { opacity: 1; }
+
+  /* ── Cápsula (escritorio) ── */
+  .capsule { display: none; }
+  #header { background: linear-gradient(rgba(0,0,0,0.75), transparent); }
+  #header > div { max-width: none; padding-left: 3.3vw; padding-right: 3.3vw; }
+  @media (min-width: 1024px) {
+    .capsule {
+      display: flex; align-items: center; gap: 24px; padding: 0 24px; min-height: 50px;
+      font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #fff;
+      border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; background: rgba(20,20,20,0.45);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    }
+    .capsule a { padding: 14px 0; transition: color 0.25s ease; }
+    .capsule a:hover, .capsule a[aria-current] { color: #f6ad1e; }
+    .capsule-cta { transition: background 0.25s ease, color 0.25s ease; }
+    .capsule-cta:hover { background: #f6ad1e; color: #000; }
+    nav.capsule { position: absolute; left: 19.5vw; }
+    #header .hamburger { display: none; }
+  }
 
   /* ── Hamburger ── */
   .hamburger {
@@ -223,6 +244,7 @@ const switchFlag  = isSpanish ? "🇬🇧" : "🇪🇸";
   .drawer-item:nth-child(4) { transition-delay: 0.18s; }
   .drawer-item:nth-child(5) { transition-delay: 0.24s; }
   .drawer-item:nth-child(6) { transition-delay: 0.30s; }
+  .drawer-item:nth-child(7) { transition-delay: 0.36s; }
   .menu-drawer.is-open .drawer-item {
     opacity: 1;
     transform: translateX(0);
@@ -294,13 +316,11 @@ const switchFlag  = isSpanish ? "🇬🇧" : "🇪🇸";
 
 <script>
   document.addEventListener('DOMContentLoaded', () => {
-    const header   = document.getElementById('header') as HTMLElement | null;
     const btn      = document.getElementById('menuBtn');
     const close    = document.getElementById('menuClose');
     const drawer   = document.getElementById('menuDrawer');
     const overlay  = document.getElementById('menuOverlay');
     const links    = document.querySelectorAll('.drawer-link');
-    let lastScroll = 0;
     let isOpen     = false;
 
     function openMenu() {
@@ -333,28 +353,5 @@ const switchFlag  = isSpanish ? "🇬🇧" : "🇪🇸";
     links.forEach(link => link.addEventListener('click', closeMenu));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
-    // Scroll behavior
-    function handleScroll() {
-      const currentScroll = window.pageYOffset;
-      if (currentScroll <= 0) {
-        header?.classList.remove('bg-black', 'shadow-md', '-translate-y-full');
-        header?.classList.add('bg-transparent');
-      } else if (currentScroll > lastScroll && !isOpen) {
-        header?.classList.add('-translate-y-full');
-        header?.classList.remove('translate-y-0');
-      } else {
-        header?.classList.remove('-translate-y-full', 'bg-transparent');
-        header?.classList.add('bg-black', 'shadow-md', 'translate-y-0');
-      }
-      lastScroll = currentScroll;
-    }
-
-    let rafId = 0;
-    window.addEventListener('scroll', () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(handleScroll);
-    });
-
-    handleScroll();
   });
 </script>

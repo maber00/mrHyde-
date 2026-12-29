@@ -102,7 +102,11 @@ const copy =
         src={bgReinaDelNorte}
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        loading="eager"
+        fetchpriority="high"
+        widths={[640, 960, 1376]}
+        sizes="(min-width: 1280px) 1280px, 100vw"
+        quality={50}
         class="svc-bg"
       />
       <div class="svc-bg-overlay" aria-hidden="true"></div>

@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Portafolio from "../components/portafolio.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/footer.astro";
+import { routes } from "../data/routes";
+---
+
+<Layout
+  title="Portafolio de Producción Audiovisual con IA | Sr. Hide"
+  lang="es"
+  pageDescription="Comerciales, video, motion graphics y series de microdrama animado. Mira el trabajo de Sr. Hide, estudio de producción audiovisual en Bogotá."
+  altEsPath={routes.es.work}
+  altEnPath={routes.en.work}
+>
+  <main id="main">
+    <h1 class="sr-only">Portafolio de producción audiovisual con IA</h1>
+    <Portafolio lang="es" />
+    <Contact lang="es" />
+  </main>
+  <Footer lang="es" />
+</Layout>

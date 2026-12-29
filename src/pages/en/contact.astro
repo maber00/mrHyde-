@@ -1,0 +1,20 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/footer.astro";
+import { routes } from "../../data/routes";
+---
+
+<Layout
+  title="Contact | Sr. Hide, Audiovisual Production in Bogotá"
+  lang="en"
+  pageDescription="Tell us about your audiovisual project by form, email or WhatsApp. Based in Bogotá, working across LATAM."
+  altEsPath={routes.es.contact}
+  altEnPath={routes.en.contact}
+>
+  <main id="main">
+    <h1 class="sr-only">Contact Sr. Hide</h1>
+    <Contact lang="en" />
+  </main>
+  <Footer lang="en" />
+</Layout>

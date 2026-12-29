@@ -1,0 +1,22 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProfilesBlock from "../../components/ProfilesBlock.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/footer.astro";
+import { routes } from "../../data/routes";
+---
+
+<Layout
+  title="Creative Direction and Production Team | Sr. Hide"
+  lang="en"
+  pageDescription="Meet the team behind Sr. Hide, a creative direction and AI audiovisual production studio in Bogotá."
+  altEsPath={routes.es.team}
+  altEnPath={routes.en.team}
+>
+  <main id="main">
+    <h1 class="sr-only">The Sr. Hide team</h1>
+    <ProfilesBlock lang="en" />
+    <Contact lang="en" />
+  </main>
+  <Footer lang="en" />
+</Layout>

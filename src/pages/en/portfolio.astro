@@ -1,0 +1,22 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Portafolio from "../../components/portafolio.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/footer.astro";
+import { routes } from "../../data/routes";
+---
+
+<Layout
+  title="AI Audiovisual Production Portfolio | Sr. Hide"
+  lang="en"
+  pageDescription="Commercials, video, motion graphics and animated microdrama series. See the work of Sr. Hide, an audiovisual production studio in Bogotá."
+  altEsPath={routes.es.work}
+  altEnPath={routes.en.work}
+>
+  <main id="main">
+    <h1 class="sr-only">AI audiovisual production portfolio</h1>
+    <Portafolio lang="en" />
+    <Contact lang="en" />
+  </main>
+  <Footer lang="en" />
+</Layout>
